@@ -1,0 +1,3 @@
+NAME	RESOURCE GROUP	LOCATION	SUBSCRIPTION	RESOURCE LINK
+Vnet-Centralindia	RG-CentralIndia	Central India	Azure subscription 1	https://portal.azure.com#resource/subscriptions/3e0d8ff6-ccdf-4122-8b13-ac620d3c1dd7/resourceGroups/RG-CentralIndia/providers/Microsoft.Network/virtualNetworks/Vnet-Centralindia
+Vnet-EastUS	RG-East	East US	Azure subscription 1	https://portal.azure.com#resource/subscriptions/3e0d8ff6-ccdf-4122-8b13-ac620d3c1dd7/resourceGroups/RG-East/providers/Microsoft.Network/virtualNetworks/Vnet-EastUS

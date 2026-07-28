@@ -1,0 +1,95 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_TESTVM2_name": {
+            "defaultValue": "TESTVM2",
+            "type": "String"
+        },
+        "disks_TESTVM2_OsDisk_1_aa733dba0fd840eb92fb00cd5884e68f_externalid": {
+            "defaultValue": "/subscriptions/3e0d8ff6-ccdf-4122-8b13-ac620d3c1dd7/resourceGroups/RG-CentralIndia/providers/Microsoft.Compute/disks/TESTVM2_OsDisk_1_aa733dba0fd840eb92fb00cd5884e68f",
+            "type": "String"
+        },
+        "networkInterfaces_testvm2575_externalid": {
+            "defaultValue": "/subscriptions/3e0d8ff6-ccdf-4122-8b13-ac620d3c1dd7/resourceGroups/RG-CentralIndia/providers/Microsoft.Network/networkInterfaces/testvm2575",
+            "type": "String"
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2025-11-01",
+            "name": "[parameters('virtualMachines_TESTVM2_name')]",
+            "location": "centralindia",
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "Standard_B2as_v2"
+                },
+                "additionalCapabilities": {
+                    "hibernationEnabled": false
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "MicrosoftWindowsServer",
+                        "offer": "WindowsServer",
+                        "sku": "2025-datacenter-g2",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "osType": "Windows",
+                        "name": "[concat(parameters('virtualMachines_TESTVM2_name'), '_OsDisk_1_aa733dba0fd840eb92fb00cd5884e68f')]",
+                        "createOption": "FromImage",
+                        "caching": "ReadWrite",
+                        "managedDisk": {
+                            "storageAccountType": "Standard_LRS",
+                            "id": "[parameters('disks_TESTVM2_OsDisk_1_aa733dba0fd840eb92fb00cd5884e68f_externalid')]"
+                        },
+                        "deleteOption": "Delete",
+                        "diskSizeGB": 127
+                    },
+                    "dataDisks": [],
+                    "diskControllerType": "SCSI"
+                },
+                "osProfile": {
+                    "computerName": "[parameters('virtualMachines_TESTVM2_name')]",
+                    "windowsConfiguration": {
+                        "provisionVMAgent": true,
+                        "enableAutomaticUpdates": true,
+                        "patchSettings": {
+                            "patchMode": "AutomaticByOS",
+                            "assessmentMode": "ImageDefault",
+                            "enableHotpatching": false
+                        }
+                    },
+                    "secrets": [],
+                    "allowExtensionOperations": true,
+                    "requireGuestProvisionSignal": true,
+                    "adminUsername": "azureuser1"
+                },
+                "securityProfile": {
+                    "uefiSettings": {
+                        "secureBootEnabled": true,
+                        "vTpmEnabled": true
+                    },
+                    "securityType": "TrustedLaunch"
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[parameters('networkInterfaces_testvm2575_externalid')]",
+                            "properties": {
+                                "deleteOption": "Delete"
+                            }
+                        }
+                    ]
+                },
+                "diagnosticsProfile": {
+                    "bootDiagnostics": {
+                        "enabled": true
+                    }
+                }
+            }
+        }
+    ]
+}
